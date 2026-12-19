@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5" style="max-width: 1200px;">
+
+    <!-- PAGE HEADER -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-6">📊 Analytics Dashboard</h1>
+        <p class="text-muted">Your verification activity, performance metrics & latest insights.</p>
+    </div>
+
+
+    <!-- ======== KPI CARDS ======== -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+            <div class="card-glass p-4 text-center stats-box">
+                <p class="text-muted small mb-1">Total Queries</p>
+                <h2 id="totalQueries" class="fw-bold">0</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card-glass p-4 text-center stats-box">
+                <p class="text-muted small mb-1">Real News</p>
+                <h2 id="realCount" class="fw-bold text-success">0</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card-glass p-4 text-center stats-box">
+                <p class="text-muted small mb-1">Fake News</p>
+                <h2 id="fakeCount" class="fw-bold text-danger">0</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card-glass p-4 text-center stats-box">
+                <p class="text-muted small mb-1">Verified Online</p>
+                <h2 id="verifiedCount" class="fw-bold" style="color:#38bdf8;">0</h2>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ======== PIE CHART ======== -->
+    <div class="card-glass p-4 mb-5">
+        <h5 class="fw-bold mb-4 text-center">Real vs Fake Distribution</h5>
+        <div class="chart-center">
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+
+
+    <!-- ======== CONFIDENCE CHART ======== -->
+    <div class="card-glass p-4 mb-5">
+        <h5 class="fw-bold mb-4 text-center">Confidence Levels Over Time</h5>
+        <canvas id="confidenceChart"></canvas>
+    </div>
+
+
+    <!-- ======== RECENT QUERIES ======== -->
+    <div class="card-glass p-4 mb-5">
+        <h5 class="fw-bold mb-3">Recent Verifications</h5>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-striped table-hover rounded mt-2">
+                <thead>
+                    <tr>
+                        <th>Text</th>
+                        <th>Label</th>
+                        <th>Confidence</th>
+                        <th>Online Verified</th>
+                    </tr>
+                </thead>
+                <tbody id="recentTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ======================= STYLES ======================= -->
+<style>
+    .stats-box h2 {
+        font-size: 2.3rem;
+    }
+
+    .chart-center {
+        max-width: 420px;
+        margin: auto;
+    }
+
+    table td {
+        vertical-align: middle;
+    }
+</style>
+
+
+<!-- ======================= SCRIPTS ======================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+async function loadAnalytics() {
+    const res = await fetch("/api/analytics");
+    const data = await res.json();
+
+    // KPI Data
+    totalQueries.innerText = data.total;
+    realCount.innerText = data.real;
+    fakeCount.innerText = data.fake;
+    verifiedCount.innerText = data.verified;
+
+    // PIE CHART
+    new Chart(document.getElementById("pieChart"), {
+        type: "pie",
+        data: {
+            labels: ["Real", "Fake"],
+            datasets: [{
+                data: [data.real, data.fake],
+                backgroundColor: ["#22c55e", "#ef4444"],
+                borderColor: "#0f172a",
+                borderWidth: 2,
+            }]
+        }
+    });
+
+    // CONFIDENCE CHART
+    new Chart(document.getElementById("confidenceChart"), {
+        type: "line",
+        data: {
+            labels: data.confidence.map((v, i) => "Q" + (i + 1)),
+            datasets: [{
+                label: "Confidence %",
+                data: data.confidence,
+                fill: false,
+                borderColor: "#60a5fa",
+                borderWidth: 2,
+                pointRadius: 4,
+                tension: 0.35
+            }]
+        }
+    });
+
+    // RECENT TABLE
+    let rows = "";
+    data.latest.forEach(item => {
+        rows += `
+        <tr>
+            <td style="max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                ${item.text}
+            </td>
+            <td class="${item.label === 'REAL' ? 'text-success' : 'text-danger'} fw-bold">
+                ${item.label}
+            </td>
+            <td>${item.confidence}%</td>
+            <td>${item.verified ? "✔️" : "❌"}</td>
+        </tr>
+        `;
+    });
+
+    document.getElementById("recentTable").innerHTML = rows;
+}
+
+loadAnalytics();
+</script>
+
+{% endblock %}

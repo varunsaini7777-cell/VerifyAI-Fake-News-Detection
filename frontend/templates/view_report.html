@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5" style="max-width:850px;">
+
+    <div class="card-glass p-5">
+
+        <h2 class="fw-bold mb-4">📄 Report Details</h2>
+
+        <p><strong>Headline:</strong> {{ report.headline }}</p>
+        <p><strong>Verdict:</strong> {{ report.verdict }}</p>
+        <p><strong>Confidence:</strong> {{ report.confidence }}%</p>
+        <p><strong>Timestamp:</strong> {{ report.created_at }}</p>
+
+        <div class="mt-4 d-flex gap-3">
+            <a href="/reports/download/{{ report.id }}" class="btn btn-primary-main">Download</a>
+            <a href="/reports/delete/{{ report.id }}" class="btn btn-danger"
+                onclick="return confirm('Delete this report?');">Delete</a>
+            <a href="/reports" class="btn btn-outline-light">Back</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="container text-center py-5 hero-section">
+    <h1 class="fw-bold display-4 mb-3">
+        Verify Any News Instantly.
+    </h1>
+    <p class="lead text-light mb-4">
+        AI-powered evidence search + Machine Learning credibility scoring in one place.
+    </p>
+
+    <a href="/detect" class="btn btn-primary btn-lg px-5 py-3 mt-3 hero-cta">
+        Start Verifying →
+    </a>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-it-works-section">
+
+    <h2 class="text-center section-title mb-5">How It Works</h2>
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-md-4">
+            <div class="feature-card text-center p-4">
+                <h4>1. Paste Any Text</h4>
+                <p>We extract key claims & highlight suspicious parts automatically.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card text-center p-4">
+                <h4>2. Search & Analyze</h4>
+                <p>Our system scans credible sources & runs ML analysis.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card text-center p-4">
+                <h4>3. Get Instant Verdict</h4>
+                <p>Animated truth meter + evidence timeline + full credibility report.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FEATURES SECTION -->
+<div class="container mt-5 pt-5">
+    <h2 class="text-center mb-4 fw-bold">Core Features</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100">
+                <h5 class="fw-bold mb-2">Smart Highlighting</h5>
+                <p>Automatically marks emotional, biased, or suspicious text segments.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100">
+                <h5 class="fw-bold mb-2">Truth Storyline</h5>
+                <p>Step-by-step animated investigation powered by AI + ML.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100">
+                <h5 class="fw-bold mb-2">Animated Truth Meter</h5>
+                <p>Shows a beautiful, dynamic credibility score based on real sources.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100">
+                <h5 class="fw-bold mb-2">Evidence Timeline</h5>
+                <p>Chronological view of online sources supporting or contradicting the claim.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100">
+                <h5 class="fw-bold mb-2">Smart Snapshot Reports</h5>
+                <p>Automatically generated mini-report cards summarizing your verification.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100">
+                <h5 class="fw-bold mb-2">Live News Feed</h5>
+                <p>Stay updated with trending headlines and verify with one click.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- SNAPSHOT PREVIEW -->
+<div class="container mt-5 pt-5 text-center">
+    <h2 class="fw-bold mb-4">Snapshot Preview</h2>
+
+    <div class="snapshot-preview mx-auto p-4">
+        <h5 class="fw-bold">Sample Verification Report</h5>
+        <p class="text-muted">Credibility Score: <strong>87%</strong> (Likely Real)</p>
+        <p class="small text-muted mb-1">• Evidence found from Reuters & BBC</p>
+        <p class="small text-muted mb-1">• No contradictions detected</p>
+        <p class="small text-muted">• Click “Start Verifying” to generate your own</p>
+    </div>
+
+    <a href="/detect" class="btn btn-outline-light btn-lg mt-4 px-4">
+        Generate Your Snapshot →
+    </a>
+</div>
+
+<!-- SPACING BEFORE FOOTER -->
+<div class="my-5 py-5"></div>
+
+{% endblock %}

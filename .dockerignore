@@ -1,0 +1,11 @@
+**
+!backend/
+!backend/**
+!config/
+!config/**
+**/__pycache__/
+**/*.pkl
+**/.env*
+**/*.log
+**/*.sqlite*
+backend/model/

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5" style="max-width:1100px;">
+
+    <!-- PAGE TITLE -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-6">📰 Live Trending News</h1>
+        <p class="text-muted mt-2">Latest updates from trusted sources — verify any headline instantly.</p>
+    </div>
+
+
+    <!-- LOADING STATE -->
+    <div id="loading" class="text-center mb-4" style="display:none;">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2 opacity-75">Fetching the freshest stories...</p>
+    </div>
+
+    <!-- NEWS GRID -->
+    <div id="news-container" class="row g-4"></div>
+
+    <!-- EMPTY STATE -->
+    <p id="no-news" class="text-danger text-center mt-5" style="display:none;">
+        ⚠ No news available at the moment.
+    </p>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", loadNews);
+
+async function loadNews() {
+    const container = document.getElementById("news-container");
+    const loading = document.getElementById("loading");
+    const none = document.getElementById("no-news");
+
+    loading.style.display = "block";
+
+    try {
+        const res = await fetch("/api/news/latest");
+        const data = await res.json();
+
+        loading.style.display = "none";
+
+        if (!data || !Array.isArray(data) || data.length === 0) {
+            none.style.display = "block";
+            return;
+        }
+
+        container.innerHTML = data.map(news => createNewsCard(news)).join("");
+
+    } catch (err) {
+        console.error("News error:", err);
+        loading.style.display = "none";
+        none.style.display = "block";
+    }
+}
+
+
+/* ===========================
+    PREMIUM NEWS CARD BUILDER
+=========================== */
+function createNewsCard(n) {
+
+    return `
+    <div class="col-md-6">
+        <div class="card-glass news-card h-100">
+
+            ${n.image
+                ? `<img src="${n.image}" class="news-img-top">`
+                : `<div class="news-img-placeholder"></div>`}
+
+            <div class="p-3">
+                <h5 class="fw-bold news-title">${n.title}</h5>
+                <p class="small text-muted mb-1">${n.published}</p>
+
+                ${n.description
+                    ? `<p class="text-muted small">${n.description}</p>`
+                    : ""}
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <a href="${n.link}" target="_blank" class="btn btn-primary-main btn-sm">
+                        Read Article →
+                    </a>
+
+                    <button onclick="verifyHeadline('${escapeForJS(n.title)}')"
+                            class="btn btn-outline-light btn-sm">
+                        Verify
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    `;
+}
+
+
+/* ===========================
+   VERIFY BUTTON (Auto-paste)
+=========================== */
+function verifyHeadline(title) {
+    sessionStorage.setItem("news_to_verify", title);
+    window.location.href = "/detect";
+}
+
+
+/* Escape JS-breaking characters */
+function escapeForJS(str) {
+    return str.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+}
+</script>
+
+{% endblock %}

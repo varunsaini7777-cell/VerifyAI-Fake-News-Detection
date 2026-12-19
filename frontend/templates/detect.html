@@ -1,0 +1,273 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+/* ===== LAYOUT + THEME ===== */
+#mainWrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+/* Left panel: starts full width */
+#leftPanel {
+    flex: 1 1 100%;
+    transition: 0.6s ease;
+}
+
+@media (min-width: 992px) {
+    #leftPanel.shrink {
+        flex: 0 0 45%;
+    }
+}
+
+/* Right panel hidden initially */
+#rightPanel {
+    flex: 0 0 0%;
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(40px);
+    overflow: hidden;
+    transition: 0.7s ease;
+}
+
+/* After verify: show right side */
+@media (min-width: 992px) {
+    #rightPanel.show { flex: 0 0 50%; max-width: 50%; }
+}
+@media (max-width: 991px) {
+    #rightPanel.show { flex: 1 1 100%; max-width: 100%; }
+}
+
+#rightPanel.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Dark card style */
+.card-dark {
+    background: rgba(15,23,42,0.92);
+    border-radius: 16px;
+    border: 1px solid rgba(148,163,184,0.18);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+}
+
+/* Input box */
+.big-input {
+    height: 260px;
+    border-radius: 12px;
+    background: rgba(15,23,42,0.9);
+    border: 1px solid rgba(148,163,184,0.25);
+    color: #e5e7eb;
+}
+
+/* Verify button */
+.btn-primary-main {
+    background: linear-gradient(135deg,#4c5df1,#6366f1) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 10px 26px !important;
+    font-weight: 600;
+}
+
+/* Fade animation for storyline boxes */
+.fade-step {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.5s ease;
+}
+.fade-step.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Storyline lines appearing one by one */
+.story-line {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: 0.45s ease;
+}
+.story-line.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* CONFIDENCE BAR FIX */
+.confidence-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+}
+.confidence-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#ef4444,#f59e0b,#22c55e);
+    border-radius: 20px;
+    transition: width 0.6s ease-in-out;
+}
+</style>
+
+<div class="container py-5" style="max-width:1200px;">
+    <h2 class="text-center fw-bold mb-5">News Verification Workspace</h2>
+
+    <div class="card-glass p-4">
+
+        <div id="mainWrapper">
+
+            <!-- LEFT PANEL -->
+            <div id="leftPanel">
+                <label class="fw-semibold mb-2">Paste News Text</label>
+
+                <textarea id="newsInput"
+                          class="form-control big-input mb-3"
+                          placeholder="Paste or type the news story..."></textarea>
+
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <button class="btn btn-primary-main" onclick="startUI()">Verify News</button>
+                    <button class="btn btn-secondary" onclick="clearText()">Clear</button>
+                    <button class="btn btn-success" onclick="searchOnline()">Search Web</button>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div id="rightPanel">
+
+                <!-- STORYLINE -->
+                <div id="storyBox" class="card-dark p-3 mb-3 fade-step">
+                    <h5 class="fw-bold mb-2">Truth Storyline</h5>
+                    <ul class="list-unstyled mt-2">
+                        <li class="story-line">🔍 Extracting key claims...</li>
+                        <li class="story-line">🌐 Searching credible sources...</li>
+                        <li class="story-line">📚 Matching evidence...</li>
+                        <li class="story-line">🤖 Running ML model...</li>
+                        <li class="story-line">📊 Preparing verdict...</li>
+                    </ul>
+                </div>
+
+                <!-- VERDICT -->
+                <div id="verdictBox" class="card-dark p-3 mb-3 fade-step">
+                    <h5 class="fw-bold mb-2">AI Verdict</h5>
+                    <p id="verdictText" class="mb-2"></p>
+
+                    <div class="confidence-bar-bg mt-2">
+                        <div id="confidenceBar" class="confidence-bar"></div>
+                    </div>
+                </div>
+
+                <!-- TIMELINE -->
+                <div id="timelineBox" class="card-dark p-3 fade-step">
+                    <h5 class="fw-bold mb-2">Evidence Timeline</h5>
+                    <ul id="timelineList" class="mb-0"></ul>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+/* Start UI Animation */
+function startUI() {
+    const text = document.getElementById("newsInput").value.trim();
+    if (!text) {
+        alert("Please paste some news text first.");
+        return;
+    }
+
+    // Shrink left panel
+    document.getElementById("leftPanel").classList.add("shrink");
+
+    // Slide in right panel
+    const rp = document.getElementById("rightPanel");
+    rp.classList.add("show");
+
+    // Reset animations
+    ["storyBox","verdictBox","timelineBox"].forEach(id =>
+        document.getElementById(id).classList.remove("show")
+    );
+    document.querySelectorAll(".story-line").forEach(el =>
+        el.classList.remove("show")
+    );
+
+    // Show storyline container
+    setTimeout(() => document.getElementById("storyBox").classList.add("show"), 300);
+
+    // Step-by-step storyline animation
+    const lines = document.querySelectorAll(".story-line");
+    lines.forEach((el, i) => {
+        setTimeout(() => el.classList.add("show"), 600 + i * 350);
+    });
+
+    setTimeout(() => document.getElementById("verdictBox").classList.add("show"), 2200);
+    setTimeout(() => document.getElementById("timelineBox").classList.add("show"), 2800);
+
+    // Fetch result
+    setTimeout(checkNews, 900);
+}
+
+/* Fetch ML Prediction */
+async function checkNews() {
+    const text = document.getElementById("newsInput").value.trim();
+    if (!text) return;
+
+    try {
+        const res = await fetch("/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text })
+        });
+
+        const data = await res.json();
+        console.log("Predict response:", data);
+
+        /* VERDICT */
+        let color = "#e5e7eb";
+        if (data.prediction === "REAL") color = "#22c55e";
+        if (data.prediction === "FAKE") color = "#ef4444";
+
+        document.getElementById("verdictText").innerHTML =
+            `<span style="color:${color}; font-weight:600;">${data.prediction}</span>
+             &nbsp;•&nbsp; ${data.confidence}% confidence`;
+
+        /* CONFIDENCE BAR */
+        document.getElementById("confidenceBar").style.width =
+            Math.max(1, Math.min(100, data.confidence)) + "%";
+
+        /* TIMELINE */
+        const list = document.getElementById("timelineList");
+        list.innerHTML = "";
+
+        if (data.verified_online && data.verified_source) {
+            list.innerHTML = `<li>✔ Verified from
+                <a href="${data.verified_source}" target="_blank">
+                    ${data.verified_source}
+                </a></li>`;
+        } else {
+            list.innerHTML = `<li>❌ No supporting evidence found online.</li>`;
+        }
+
+    } catch (err) {
+        console.error("Prediction error:", err);
+    }
+}
+
+/* Utility Buttons */
+function clearText() {
+    document.getElementById("newsInput").value = "";
+    document.getElementById("verdictText").innerHTML = "";
+    document.getElementById("confidenceBar").style.width = "0%";
+    document.getElementById("timelineList").innerHTML = "";
+}
+function searchOnline() {
+    const text = document.getElementById("newsInput").value.trim();
+    if (!text) return alert("Enter text first.");
+    window.open("https://www.google.com/search?q=" + encodeURIComponent(text));
+}
+</script>
+
+{% endblock %}

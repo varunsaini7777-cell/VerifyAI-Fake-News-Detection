@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5" style="max-width:1100px;">
+
+    <!-- PAGE HEADING -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">📁 Saved Verification Reports</h1>
+        <p class="text-muted">All your AI-generated snapshots saved in one place.</p>
+    </div>
+
+    <!-- EMPTY STATE -->
+    {% if reports|length == 0 %}
+        <div class="text-center py-5">
+            <h4 class="text-muted">No saved reports yet.</h4>
+            <p class="text-muted">Verify a news article and save the result to see it here.</p>
+        </div>
+    {% endif %}
+
+    <!-- SNAPSHOT GRID -->
+    <div class="row g-4">
+        {% for r in reports %}
+        <div class="col-md-6 col-lg-4">
+            <div class="snapshot-card card-glass p-4 h-100 d-flex flex-column">
+
+                <!-- TITLE -->
+                <h5 class="fw-bold">{{ r.headline }}</h5>
+
+                <!-- METADATA -->
+                <p class="small text-muted mb-1">
+                    <span class="fw-semibold">Verdict:</span> {{ r.verdict }}
+                </p>
+
+                <p class="small text-muted mb-1">
+                    <span class="fw-semibold">Confidence:</span> {{ r.confidence }}%
+                </p>
+
+                <p class="small text-muted mb-2">
+                    <span class="fw-semibold">Saved:</span> {{ r.timestamp }}
+                </p>
+
+                <!-- ACTION BUTTONS -->
+                <div class="mt-auto pt-3 d-flex justify-content-between gap-2">
+                    <a href="/reports/view/{{ r.id }}" class="btn btn-outline-light btn-sm px-3">View</a>
+                    <a href="/reports/download/{{ r.id }}" class="btn btn-primary-main btn-sm px-3">Download</a>
+                    <a href="/reports/delete/{{ r.id }}" class="btn btn-danger btn-sm px-3"
+                        onclick="return confirm('Delete this report?');">
+                        Delete
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- OPTIONAL CUSTOM STYLE -->
+<style>
+.snapshot-card {
+    border-radius: 18px;
+    transition: 0.3s ease;
+}
+
+.snapshot-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(76, 93, 241, 0.25);
+    border-color: var(--primary-soft);
+}
+
+.snapshot-card h5 {
+    font-size: 1.1rem;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5" style="max-width:900px;">
+
+    <!-- PAGE HEADER -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-6">About VerifyAI</h1>
+        <p class="text-muted">AI-powered credibility analysis for modern news verification.</p>
+    </div>
+
+
+    <div class="card-glass p-5 mb-4">
+
+        <!-- INTRO -->
+        <h3 class="fw-bold mb-3">📌 What is VerifyAI?</h3>
+        <p class="text-muted">
+            VerifyAI is an intelligent fake-news detection platform that combines
+            <strong>Machine Learning</strong>,
+            <strong>Web Evidence Gathering</strong>, and
+            <strong>AI-driven scoring</strong>
+            to help users check the credibility of any news text in seconds.
+        </p>
+
+
+        <!-- HOW IT WORKS -->
+        <h4 class="fw-bold mt-4 mb-3">⚙️ How It Works</h4>
+
+        <ul class="styled-list">
+            <li>ML model (TF-IDF + Classifier) determines the linguistic truth probability.</li>
+            <li>Real-time online search (SerpAPI) checks if trusted sources reported similar facts.</li>
+            <li>Evidence is analyzed & displayed in an interactive timeline.</li>
+            <li>An AI “Truth Meter” generates the final credibility score.</li>
+            <li>A snapshot report is created for every verification.</li>
+        </ul>
+
+
+        <!-- TECH STACK -->
+        <h4 class="fw-bold mt-4 mb-3">🧠 Technologies Used</h4>
+
+        <ul class="styled-list">
+            <li><strong>Python + Flask</strong> backend</li>
+            <li><strong>TF-IDF Vectorizer</strong> for feature extraction</li>
+            <li><strong>Linear/Multinomial Classifier</strong> for prediction</li>
+            <li><strong>SerpAPI</strong> for live evidence search</li>
+            <li><strong>Bootstrap 5</strong> for responsive UI</li>
+            <li><strong>Custom Glassmorphism Theme</strong> for premium feel</li>
+        </ul>
+
+
+        <!-- FUTURE ENHANCEMENTS -->
+        <h4 class="fw-bold mt-4 mb-3">🚀 Future Enhancements</h4>
+
+        <ul class="styled-list">
+            <li>Semantic Similarity Verification (SBERT / Universal Sentence Encoder)</li>
+            <li>Named Entity Extraction + Source Validation</li>
+            <li>LLM-based Fake News Reasoning Engine</li>
+            <li>Anomaly Detection in Claims vs Evidence</li>
+            <li>More detailed analytics + trend graphs</li>
+        </ul>
+
+
+        <!-- LIMITATIONS -->
+        <h4 class="fw-bold mt-4 mb-3">⚠️ Limitations</h4>
+
+        <p class="text-muted">
+            While VerifyAI significantly assists in detecting misinformation, it is not a
+            fully authoritative fact-checking system. Confidence scores are based on
+            ML models + available online evidence and may not always be fully accurate.
+        </p>
+
+
+        <!-- MISSION -->
+        <h4 class="fw-bold mt-4 mb-3">🌍 Our Mission</h4>
+        <p class="text-muted">
+            To make news verification accessible, fast, and reliable for everyone.
+            In a world overloaded with misinformation, VerifyAI empowers users to make
+            informed decisions based on transparent AI-driven analysis.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- OPTIONAL EXTRA STYLE -->
+<style>
+.styled-list li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+</style>
+
+{% endblock %}

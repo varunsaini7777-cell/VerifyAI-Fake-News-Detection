@@ -1,0 +1,79 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+.aws/
+.codex/
+.agents/
+
+# Python environments, caches and builds
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.tox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+coverage.xml
+htmlcov/
+.hypothesis/
+.ipynb_checkpoints/
+
+# JavaScript dependencies and outputs
+node_modules/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local databases, logs and runtime files
+instance/
+*.sqlite*
+*.db
+*.db-*
+*.log*
+logs/
+log/
+*.tmp
+*.temp
+.cache/
+.tmp/
+temp/
+
+# Local datasets and generated training artifacts
+/data/
+/notebooks/
+/Fake.csv
+/True.csv
+/model/
+/backend/model/
+*.pkl
+*.joblib
+*.onnx
+
+# OS, editor and unrelated local tools
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+/nul
+/install.cmd
+
+# Local source archive
+/VerifyAI-source.zip
